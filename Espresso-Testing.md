@@ -55,4 +55,4 @@ In Android Studio this is fairly simple.
 **This section will talk about the current structure of the testing to provide aid in creating new tests and maintaining current ones.**
 So far, all Espresso tests have been manually written. This has allowed more flexibility since we can reuse sections of code. As of the Film Producer branch, the Espresso testing structure was re-written with a level of abstraction (similar to the abstraction needed to implement Film Producer). This abstraction for the testing allows the tests to be run multiple times for Photos, Videos, and .Bloom templates. Without the abstraction we would have to maintain separate testings for each type. This instead allows tests to be written one time and then specified to be run on the Photo, Video, etc. test.
 
-<img src="https://github.com/sil-cs/StoryProducer/blob/Wiki_v1/images/Testing/TestingDiagram.png" alt="Testing Diagram outlining the structure" width="600"/>
+![Testing Diagram outlining the class structure](https://github.com/sillsdev/StoryProducer/blob/develop/app/src/androidTest/java/org/sil/storyproducer/androidtest/TestingDiagram2.png)
