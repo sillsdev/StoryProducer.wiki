@@ -24,30 +24,27 @@ The following tip may be needed depending on your platform. **TIP:** _"To ensure
 
 **The Espresso testing setup should look similar to this:**
 
-<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-SetupDirListing.PNG
-" alt="Directory & File Testing Setup " width="300"/>
+[[Images/Espresso-SetupDirListing.PNG]]
 
 ## Espresso Testing Execution And Results
 * Using the Android Studio GIT window, navigate to "app/src/androidTest/java/org.sil.storyproducer.androidtest/happypath" and run the "happypath" test by clicking the right mouse button and then selecting run.
 
 **The test run execution should look similar to this:**
 
-<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-RunningTest.PNG
-" alt="Test Run Execution " width="300"/>
+[[Images/Espresso-RunningTest.PNG]]
 
 * Once run has been selected, Android studio will perform a gradle build and then download the Story Producer Application along with the "happypath" Espresso tests into the Android Studio Emulator.  Execution commences and Android Studio will display a "Run" window which shows the test results.
 
 **The test results should look similar to this:**
 
-<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-TestResults.PNG
-" alt="Test Results " width="300"/>
+[[Images/Espresso-TestResults.PNG]]
 
 ## Porting The Espresso Tests To Other Emulators and Android Hardware
 * The Espresso tests simulate user inputs.  One of the first set of inputs from the Espresso tests is to select a path were the Story Producer Application's workspace resides on the emulator or hardware.  There is a component of the workspace path that is often different for any emulator or phone hardware.  This component is defined in `app\src\androidTest\java\org\sil\storyproducer\androidtest\happypath\WorkspaceSetter.kt` and is called the INTERNAL_STORAGE_BUTTON_TEXT.  The INTERNAL_STORAGE_BUTTON_TEXT may have to be updated if a new emulator or a new hardware device is added.  Check the following field on your device and compare it to the existing supported INTERNAL_STORAGE_BUTTON_TEXT strings in WorkspaceSetter.kt.
 
 **Example of the INTERNAL_STORAGE_BUTTON_TEXT value:**
 
-<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-INTERNAL_STORAGE_BUTTON_TEXT.png" alt="Update internal storage button text" width="300"/>
+[[Images/Espresso-INTERNAL_STORAGE_BUTTON_TEXT.png]]
 
 ## Using the Android Debug Bridge (adb) to perform test initialization or start the test
 The adb utility is included in the Android Studio delivery and can be used to perform the Espresso testing setup or run the Espresso tests via a shell. Place adb in the execution path of the workstation shell that is used. 
@@ -72,15 +69,14 @@ Story Producer has a few different testing methods (ex: videos, photos, bloom). 
 
 In Android Studio this is fairly simple.
 1. Click on the build configurations in the header and click "Edit Configurations"
-<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-EditConfiguration.png" alt="How to edit configuration" width="300"/>
+[[Images/Espresso-EditConfiguration.png]]
 
 2. Select or create a new "Android Instrumented Test"
 3. Ensure that the "Test" is set to "All in Package"
 4. Ensure the Package is set to 'org.sil.storyproducer.androidtest.happypath'
 5. Click on the "Instrumentation arguments" button.
 
-<img src="https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-AddingAnnotation.png
-" alt="How to add the annotation" width="300"/>
+[[Images/Espresso-AddingAnnotation.png]]
 
 6. Add a new entry:
 >Name='annotation'
@@ -91,4 +87,4 @@ In Android Studio this is fairly simple.
 **This section will talk about the current structure of the testing to provide aid in creating new tests and maintaining current ones.**
 So far, all Espresso tests have been manually written. This has allowed more flexibility since we can reuse sections of code. As of the Film Producer branch, the Espresso testing structure was re-written with a level of abstraction (similar to the abstraction needed to implement Film Producer). This abstraction for the testing allows the tests to be run multiple times for Photos, Videos, and .Bloom templates. Without the abstraction we would have to maintain separate testings for each type. This instead allows tests to be written one time and then specified to be run on the Photo, Video, etc. test.
 
-![Testing Diagram outlining the class structure](https://github.com/sillsdev/StoryProducer/blob/develop/app/Wiki/Images/Espresso-TestingDiagram2.png)
+[[Images/Espresso-TestingDiagram2.png]]
